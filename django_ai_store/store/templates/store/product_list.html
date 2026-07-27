@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>E-Commerce Product Catalog</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; background-color: #f4f6f8; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .btn { padding: 10px 18px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); position: relative; }
+        .category { font-size: 12px; text-transform: uppercase; color: #888; font-weight: bold; }
+        .price { font-size: 20px; color: #28a745; font-weight: bold; margin: 10px 0; }
+        .description { font-size: 14px; color: #555; line-height: 1.4; margin-bottom: 15px; }
+        
+        /* Delete Button Styling */
+        .btn-delete { 
+            display: inline-block;
+            padding: 6px 12px; 
+            background-color: #dc3545; 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 4px; 
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .btn-delete:hover { background-color: #bd2130; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Product Catalog</h1>
+        <a href="{% url 'add_product' %}" class="btn">+ Add New Product</a>
+    </div>
+
+    <div class="product-grid">
+        {% for product in products %}
+            <div class="card">
+                <span class="category">{{ product.get_category_display }}</span>
+                <h3>{{ product.name }}</h3>
+                <div class="price">₹{{ product.price }}</div>
+                <p class="description">{{ product.description }}</p>
+                
+                <!-- Delete Action -->
+                <a href="{% url 'delete_product' product.pk %}" 
+                   class="btn-delete" 
+                   onclick="return confirm('Are you sure you want to delete {{ product.name }}?');">
+                   🗑️ Delete
+                </a>
+            </div>
+        {% empty %}
+            <p>No products found in database yet. <a href="{% url 'add_product' %}">Add one now!</a></p>
+        {% endfor %}
+    </div>
+
+</body>
+</html>
